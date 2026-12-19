@@ -8,6 +8,8 @@ services:
     environment:
       MONGO_INITDB_ROOT_USERNAME: admin
       MONGO_INITDB_ROOT_PASSWORD: password
+    volumes:
+      - mymongo-data-one:/data/db
   mongo-express:
     image: mongo-express
     restart: always
@@ -19,3 +21,6 @@ services:
       - ME_CONFIG_MONGODB_SERVER=mongo
     depends_on:
       - mongodb
+volumes:
+  mymongo-data-one:
+    driver: local
